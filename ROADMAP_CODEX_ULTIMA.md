@@ -1,108 +1,123 @@
-# CODEX ULTIMA — Roadmap di sviluppo
+# CODEX ULTIMA — Roadmap di sviluppo aggiornata
 
-**Punto di partenza:** versione 1.1.0 (30 ottobre 2026).  
-**Stato:** proposte da discutere; nessuna delle funzioni elencate è da considerarsi già implementata.  
-**Obiettivo:** una suite **offline, prima di tutto per Game Master**, utile per preparare sessioni di *Fabula Ultima*, consultare/organizzare contenuti e scambiare PNG con Fultimator. Non trasformarla in un sostituto completo di Fultimator o in un editor delle Classi dei PG.
+**Aggiornata all'8 dicembre 2026**  
+**Ultima release:** v1.2.0 (restyling V3)  
+**Prossimo obiettivo:** v1.3.0 — Database Personali 2.0  
+**Stato:** documento di pianificazione; versioni future e priorità sono proposte, non funzionalità già presenti.
 
-> Le versioni sono **indicative**, non scadenze né promesse. Il numero di versione va deciso in base a ciò che entrerà davvero nella release. Per ogni modifica: preservare i dati esistenti, aggiungere test, verificare i manuali applicabili e documentare le differenze fra regole ufficiali e homebrew.
+## Identità e vincoli del progetto
 
-## Materiali di riferimento verificati
+CODEX ULTIMA è una suite gratuita, non commerciale e offline per la **preparazione del Game Master** di *Fabula Ultima*. Deve **affiancare Fultimator**, specialmente attraverso la compatibilità dei JSON, non sostituirne la gestione dei personaggi e dei combattimenti.
 
-- CODEX ULTIMA v1.1.0 (`.html`, circa 738 KB, 10 schede).
-- Sorgente di Fultimator Desktop **1.1.4** (`.zip`, con editor PNG, combattimento, import/export e schemi dati).
-- PDF ricevuti: Manuale Base, Atlante High Fantasy, Atlante Techno Fantasy, Atlante Natural Fantasy, Bestiario vol. I, Schermo del GM; inoltre vari supplementi della community (*Cose Fabulose*, *Compendio di Max*, *Dark Fantasy Atlas*, Arcana e altri file).
-- **Da verificare prima di aggiungere materiale ufficiale:** disponibilità/versione dei Bonus, Quaderno del GM e di eventuali altre pubblicazioni o aggiornamenti. Il codice li menziona ma non tutti i documenti risultano disponibili come PDF autonomi.
+- La distribuzione rimane preferibilmente un **singolo file HTML offline**, anche se il codice di sviluppo potrà essere riorganizzato.
+- Gli archivi personali non devono essere cancellati o sovrascritti senza consenso esplicito; preservare chiavi `localStorage` e compatibilità dei backup.
+- Non modificare o reinserire contenuti eliminati dal database incorporato senza approvazione del proprietario.
+- Tenere distinti contenuti ufficiali, community e personali, con provenienza e indicazioni sulle licenze.
+- Mantenere l'iconografia verificata di Fabula Ultima nei riferimenti alle regole e una veste grafica originale e sobria (V3); non aggiungere skin multiple per ora.
+- Nei changelog, riconoscere con trasparenza l'uso di **ChatGPT (OpenAI)** per le nuove versioni, senza presentare Gemini o Claude come collaboratori ancora attivi. Le attribuzioni storiche rimangono valide per le vecchie release.
 
-## v1.1.1 — Stabilizzazione e affidabilità (alta priorità)
+## Avanzamento confermato
 
-- [ ] **QA reale della v1.1.0**: import/esportazione PNG con Fultimator Desktop 1.1.4, JSON singoli e ZIP; confrontare oggetti prima/dopo senza perdere campi.
-- [ ] **Test automatici di regressione**: aprire HTML in browser di prova, esercitare le 10 schede; validazione JavaScript e backup/restore.
-- [ ] **Protezione dei dati e testi importati**: sanificare/escapare tutti i valori mostrati tramite `innerHTML` (ad es. nomi di Ricompense e Incantesimi), evitare errori di rendering e iniezioni HTML.
-- [ ] **Errori di salvataggio comprensibili**: unificare gestione dello spazio `localStorage` e tentativi falliti; nessun falso messaggio «salvato».
-- [ ] **Correzione fonti Bestiario**: la fonte fan *Spelunca Ultima* non deve risultare «ufficiale» quando si filtra per «Solo ufficiali».
-- [ ] **Import sicuro**: anteprima, conteggio voci, file scartati e motivo, limite dimensioni, controllo duplicati, possibilità di annullare.
-- [ ] **Verifica dell'HTML offline** nei browser usati dall'autore, compresa lettura ZIP, ripristino e riapertura dopo rinomina/spostamento.
-- [ ] **Test dati pregressi**: gli otto database della v1.0.1 e della v1.1.0 devono continuare a essere caricabili.
+### v1.0.1 — Manutenzione iniziale
+- [x] Backup e ripristino degli archivi personali.
+- [x] Pulsanti Carica/Elimina affiancati e navigazione dei database personali più uniforme.
 
-## v1.2.0 — Archivio personale unificato (priorità molto alta)
+### v1.1.0 — Compatibilità PNG di Fultimator
+- [x] Conservazione del JSON originale dei PNG importati per evitare perdite di campi non interpretati.
+- [x] Schede dettagliate e editor JSON avanzato dei mostri personali.
 
-- [ ] **Salva / aggiorna / salva copia / elimina** per Ricompense, Incantesimi, PNG e altri archivi; evitare che ogni salvataggio crei un duplicato.
-- [ ] **Ricerca e filtri** per nome, tipo, autore/fonte, manuale, fascia di livello, tag e preferiti.
-- [ ] **Importazione multipla JSON/ZIP** per Ricompense e Incantesimi (oggi è prevalentemente per voce singola); rapporto finale con validi, incompatibili, duplicati.
-- [ ] **Identificatori stabili** e controllo duplicati, con scelta «salta / sostituisci / crea copia»; nessuna sovrascrittura tacita.
-- [ ] **Tracciabilità della fonte**: nome opera, autore, pagina/link, versione, «ufficiale / community / personale», annotazioni sul bilanciamento e «verificato / da verificare».
-- [ ] **Backup con migrazione versionata**, anteprima e, facoltativamente, **unione selettiva** oltre al ripristino integrale; preservare sempre i vecchi backup.
-- [ ] **Esportazione degli archivi filtrati** per condividere un pacchetto fra GM senza includere automaticamente tutto.
+### v1.1.1 — Migliorie e ampliamento preset
+- [x] Modificatori Fultimator mostrati con nomi leggibili.
+- [x] Personaggi Classici portati a **105**.
 
-## v1.3.0 — Homebrew e contenuti della community (priorità alta)
+### v1.1.2 — Correzioni
+- [x] Filtri dei manuali per Personaggi Classici coerenti con le Classi richieste.
+- [x] Cinque creature di *Spelunca Ultima* riconosciute come community, non ufficiali.
+- [x] Descrizioni autonome dei Pericoli 2d6 = 8 e 9 in Dungeon Casuale.
 
-- [ ] **Database Qualità personalizzate**: nome, effetto, costo, categorie compatibili, origine, fonte, filtro e import/export; integrazione non distruttiva nel generatore qualità.
-- [ ] **Database Sorgenti personalizzate dell'Invocatore**: elemento, quattro effetti, testo meccanico, fonte; importare le tre Sorgenti del Compendio di Max.
-- [ ] **Archivio di opzioni specifiche** già supportate parzialmente dai formulari (Arcana, Magisemi, Simboli, Danze, Canti, Invenzioni, ecc.) con schemi coerenti per importazione e visualizzazione.
-- [ ] **Check regolistici soft**: evidenziare valori mancanti, status non ufficiali, danni senza tipo, riferimenti a abilità non disponibili; mai cambiare homebrew automaticamente.
-- [ ] **Modalità confronto** «testo originale / traduzione / adattamento / nota di bilanciamento» per i materiali community.
-- [ ] **Pacchetti con manifesto** (`manifest.json` con categoria, fonte, versione e dipendenze): importazione consapevole e riutilizzabile.
-- [ ] **Catalogo spunti di comunità** più ricco: temi, ambientazioni, agganci, livello, tono, licenza; possibile collegamento alla scheda 8, senza crearne una duplicata.
+### v1.2.0 — Restyling V3
+- [x] Interfaccia verde/avorio/rame; navigazione laterale desktop e menu mobile.
+- [x] Icone Game-icons.net nei menu; nove simboli dei danni nei riferimenti del Bestiario, con crediti.
+- [x] Restyling applicato alle dieci sezioni; numero di preset e database incorporati conservati.
+- [x] Test automatici/isolati di navigazione, generazione, PNG e backup nella fase di rilascio.
+- [x] Prima prova dell'autore: aperta v1.2.0, gli stessi mostri personali già importati risultano visibili.
+- [ ] **Backup reale dei dati personali dell'autore** da esportare e conservare in una cartella separata; visibilità del database ≠ backup.
+- [ ] Test facoltativo di ripristino su un ambiente separato (non sovrascrivere l'archivio operativo durante la prova).
 
-## v1.4.0 — Bestiario & Incontri 2.0 (priorità alta)
+## Prossimo sviluppo: v1.3.0 — Database Personali 2.0 (priorità massima)
 
-- [ ] **Editor visuale PNG completo** (non solo JSON grezzo): Caratteristiche, PV/PM, Difese, Iniziativa, Affinità, equipaggiamento e relativi modificatori.
-- [ ] **Editor guidato di attacchi, incantesimi, azioni e abilità speciali** che preservi sempre l'intero schema Fultimator originale, inclusi campi non interpretati dal CODEX.
-- [ ] **Compatibilità esplicita per versioni di Fultimator**: import/export con test golden-file; documentare eventuali differenze fra 1.1.4 e versioni successive.
-- [ ] **Creatore di incontri manuale e automatico**: composizione Soldati/Élite/Campioni, controllo della difficoltà, ruoli complementari e note sui margini di rischio.
-- [ ] **Preparazione boss**: più fasi, condizioni di cambio fase, Orologi, gimmick, rinforzi e tattiche come schede GM collegate all'incontro.
-- [ ] **Pacchetto incontro** esportabile con tutti i PNG, note e gimmick; eventuale esportazione dei soli PNG verso Fultimator.
-- [ ] **Stampa/scheda compatta di incontro** per usare il materiale al tavolo senza copiare manualmente i dati.
+**Perché adesso:** abbiamo numerosi JSON e homebrew della community; importazione uno alla volta, duplicati e modifica dei salvataggi sono ormai il principale collo di bottiglia. L'obiettivo è rendere gli archivi affidabili e comodi **senza toccare il database incorporato**.
 
-## v1.5.0 — Preparazione sessione e campagna (priorità media-alta)
+### Fase A — Sicurezza e integrità dei dati (prima di tutto)
+- [ ] Controllo degli errori di `localStorage` e messaggi di salvataggio veritieri (anche con spazio esaurito).
+- [ ] Visualizzazione sicura dei testi importati: escape/sanificazione dei valori dinamici, specialmente dove si usa `innerHTML`.
+- [ ] Validazione dei JSON: struttura, file troppo grandi, campi mancanti, tipi inattesi; nessuna modifica silenziosa dei contenuti.
+- [ ] Rilevamento dei duplicati e anteprima delle operazioni prima della conferma.
+- [ ] Test di regressione su un campione di backup preesistente, oltre a dati sintetici.
 
-- [ ] **Progetti/Campagne**: cartelle logiche per organizzare creazioni e sessioni senza mescolare tutte le campagne.
-- [ ] **Scheda «Prepara la sessione»**: premessa, scene, PNG, luogo, incontro, ricompensa, Orologi, indizi, imprevisti, note post-sessione.
-- [ ] **Orologi e conseguenze**: sezioni, condizione di avanzamento, evento allo scadere, collegamento a Cattivi e Gimmick.
-- [ ] **Villain Tracker migliorato**: stato, obiettivi, Punti Ultima, evoluzione del piano, ostacoli, relazioni e prossime mosse.
-- [ ] **Collegamenti fra archivi**: uno spunto può rimandare a un PNG, un artefatto, un dungeon e una ricompensa.
-- [ ] **Esportazione preparazione** in HTML stampabile o Markdown (PDF solo se utile).
+### Fase B — Gestione dei contenuti
+- [ ] Operazioni distinte **Salva / Aggiorna / Salva copia / Elimina**, senza duplicazioni accidentali.
+- [ ] ID stabili per i contenuti personali; scelta **salta / sostituisci / importa come copia**.
+- [ ] Ricerca, ordinamento e filtri per nome, tipologia, manuale/fonte, autore, livello e tag.
+- [ ] Possibili preferiti per ritrovare rapidamente i contenuti utilizzati spesso.
 
-## v1.6.0 — Generatori più intelligenti e fedeli alle regole (priorità media)
+### Fase C — Importazione ed esportazione
+- [ ] **Importazione multipla JSON/ZIP** per Ricompense Personali e Incantesimi Personali, preservando la compatibilità dei singoli file già preparati.
+- [ ] Resoconto dettagliato: importati, duplicati saltati, incompatibili e motivi.
+- [ ] Esportazione selettiva dei contenuti o di un archivio filtrato.
+- [ ] Metadati facoltativi: autore, opera, pagina/URL, versione, ufficiale/community/personale, nota di bilanciamento.
+- [ ] Backup versionato e, in futuro, ripristino/unione selettiva compatibili con le versioni precedenti.
 
-- [ ] **Audit del Generatore PG**: prerequisiti, Classi, Abilità, competenze ed esportazione Fultimator; restare uno strumento per PNG/PG rapidi del GM, non una copia del character builder.
-- [ ] **Bottino contestuale**: budget e limiti ufficiali, fascia di livello, tipo di missione, esclusione oggetti incompatibili, risultati non duplicati.
-- [ ] **Materiali e Forgiatura**: scelta materiali, valutazione costi, storia dell'oggetto, Qualità e risultato finale coerente con l'Atlante Natural Fantasy.
-- [ ] **Scoperte & Pericoli**: confrontare tabelle/Tiri di Viaggio con gli originali, maggiore controllo su ambiente, tipologia, rarità ed effetti.
-- [ ] **Gimmick e dungeon**: generatori guidati da obiettivo, luogo, minaccia e tono (non soltanto combinazioni casuali).
-- [ ] **Spunti di trama collegati a un contesto** (tema della campagna, Cattivo, luogo, legami, posta in gioco).
-- [ ] **Controlli di coerenza** nelle schede prodotte: soglie LD, nomi ufficiali, status, affinità e termini in italiano.
+**Prima implementazione concreta consigliata:** introdurre un flusso di importazione sicura con anteprima, gestione duplicati ed esito per la **scheda 3 (Ricompense Personalizzate)**; replicare sulla scheda 4 (Incantesimi Personali) soltanto dopo i test. Poi unificare le operazioni di modifica e ricerca. Nessun refactoring totale prima della prima verifica.
 
-## v2.0.0 — Evoluzione architetturale (solo se necessaria)
+## v1.4.0 — Homebrew e community
+- [ ] Archivio di **Qualità personalizzate** (7 già catalogate ma ancora non importabili come Qualità autonome).
+- [ ] Archivio di **Sorgenti dell'Invocatore** (incluse quelle raccolte dal Compendio di Max).
+- [ ] Importatori coerenti per Arcana, Magisemi e opzioni particolari supportate dal CODEX.
+- [ ] Controlli regolistici *non invasivi*; distinguere testo originale, traduzione e adattamento.
+- [ ] Pacchetti community con manifesto di fonte, autore, versione e dipendenze.
 
-- [ ] **Separare sviluppo e distribuzione**: codice modulare e testabile nel repository, ma possibilità di continuare a generare **un solo HTML offline** per l'utente.
-- [ ] **Storage più robusto** (es. IndexedDB) se la dimensione dei dati supera i limiti pratici di `localStorage`; includere migrazione e backup compatibili.
-- [ ] **Schema dati unico, versionato e con migrazioni**, indipendente dai formulari HTML e dagli adattatori Fultimator.
-- [ ] **Suite automatizzata di import/export** su campioni reali e sintetici, incluse regressioni da vecchie versioni.
-- [ ] **Accessibilità, responsive, tastiera e stampa**; tema chiaro/scuro solo se effettivamente utile.
+## v1.5.0 — Bestiario e Incontri 2.0
+- [ ] Editor visuale completo dei PNG: statistiche, affinità, equipaggiamento, attacchi, incantesimi, azioni, note.
+- [ ] Andata/ritorno Fultimator senza perdita dei campi originali, anche non compresi dall'interfaccia.
+- [ ] Generatore e compositore di incontri più flessibili, con note sulla difficoltà.
+- [ ] Boss con più fasi, gimmick, rinforzi e Orologi collegati.
+- [ ] Schede compatte e pacchetti di incontri esportabili (separando dati CODEX da dati Fultimator).
 
-## Scelte di prodotto da confermare con il GM
+## v1.6.0 — Preparazione sessioni e campagne
+- [ ] Campagne/progetti separati per non mescolare contenuti di avventure diverse.
+- [ ] Scheda «Prepara la sessione»: scene, luoghi, PNG, incontri, indizi, ricompense e note.
+- [ ] Orologi ed eventi collegati; Villain Tracker potenziato.
+- [ ] Collegamenti fra archivi (PNG, luogo, ricompensa, dungeon, spunto).
+- [ ] Esportazione stampabile o Markdown della preparazione.
 
-1. **Priorità immediata:** qualità dell'archivio/importazione, editor visuale del Bestiario o nuovi generatori?
-2. **Offline e singolo HTML:** requisito stabile? È la raccomandazione attuale.
-3. **Ambito:** niente database Classi/Abilità Eroiche; confermare che il generatore PG resti soprattutto un ausilio del GM.
-4. **Contenuti della community:** conservare sempre testo originale e adattato separatamente, con attribuzione e eventuale licenza.
-5. **Incontri:** preparazione e pacchetti da trasferire a Fultimator, anziché sviluppare da zero un Combat Tracker completo.
+## v1.7.0 — Generatori più intelligenti
+- [ ] Revisione del Generatore PG rispetto alle regole e alle opzioni dei manuali.
+- [ ] Ricompense e bottino contestuali a livello, missione e limiti del gioco.
+- [ ] Materiali/Forgiatura e Qualità coerenti con Natural Fantasy.
+- [ ] Scoperte e Pericoli: controllo sistematico delle tabelle, inclusi rimandi non autonomi come «come sopra».
+- [ ] Spunti, gimmick e dungeon guidati dal contesto narrativo, non solo casuali.
 
-## Fuori ambito consigliato
+## v2.0.0 — Eventuale revisione tecnica
+Solo se necessaria: codice sorgente più modulare e testabile, schema dati versionato, IndexedDB con migrazione dal vecchio `localStorage`, suite test automatizzata più ampia. Il risultato distribuito potrà comunque restare un HTML offline.
 
-- Ricreare l'intero Fultimator (schede PG complete e simulatore tattico in tempo reale).
-- Riaggiungere Classi o Abilità Eroiche eliminate dal database dall'autore.
-- Modificare silenziosamente le regole ufficiali o gli homebrew importati.
-- Pubblicare su GitHub dati dei manuali ufficiali o contenuti della community senza verificare diritti e condizioni d'uso. Il codice di Fultimator Desktop è sotto licenza MIT; **non implica** che tutti i contenuti compendiati siano liberamente redistribuibili.
-- Dipendere da servizi online o generazione di immagini per le funzioni fondamentali.
+## Fuori ambito salvo nuove decisioni
+- Ricreare l'intero simulatore di combattimento o il character builder di Fultimator.
+- Ripristinare Classi/Abilità Eroiche eliminate volontariamente.
+- Modificare tacitamente regole o schede homebrew.
+- Integrare in massa illustrazioni di terzi senza averne verificato la licenza.
+- Richiedere servizi online per funzioni fondamentali.
 
-## Criteri di completamento per ogni release
+## Checklist obbligatoria di ogni release
+- [ ] Copia HTML precedente conservata.
+- [ ] Backup dei dati personali esportato e verificato prima di migrazioni/importazioni massive.
+- [ ] Dati incorporati non modificati, salvo richiesta esplicita.
+- [ ] Test su tutte e dieci le sezioni, inclusi browser mobile e file locale.
+- [ ] Import/export Fultimator e operazioni di backup senza regressioni.
+- [ ] Test di JSON validi, errati, duplicati e testi speciali.
+- [ ] Changelog Markdown con novità, limiti, verifiche e credito IA appropriato.
+- [ ] Prova dell'autore prima dell'etichetta «stabile».
 
-- [ ] Nuovo file HTML separato; originale intatto.
-- [ ] Nessuna regressione dei dieci moduli non coinvolti.
-- [ ] Il database incorporato resta invariato salvo modifiche espressamente approvate.
-- [ ] Backup creato e provato prima delle migrazioni.
-- [ ] Test di input valido/errato e salvataggi preesistenti.
-- [ ] Changelog Markdown aggiornato, note sui limiti e sulle verifiche effettivamente eseguite.
-- [ ] Prova pratica dell'autore prima di chiamare la versione «stabile».
+---
+
+**Nota sulle versioni:** la roadmap storica assegnava inizialmente la v1.2.0 ai Database Personali. Il restyling è poi diventato effettivamente **v1.2.0**; per non cambiare retroattivamente le release, il lavoro sugli archivi passa a **v1.3.0**, e gli interventi successivi slittano di conseguenza.
