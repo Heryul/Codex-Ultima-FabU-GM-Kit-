@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CODEX ULTIMA v1.1.1 - Suite per Game Master</title>
+  <title>CODEX ULTIMA v1.2.0 — Restyling V3</title>
   <style>
     :root {
       --fu-primary: #2b3a4a; --fu-secondary: #1e6b7b; --fu-accent: #d97724;
@@ -184,14 +184,75 @@
 #bsJsonEditor { margin:14px 0; padding:12px; background:#edf6f7; border:1px solid var(--fu-secondary); border-radius:8px; }
 #bsJsonEditor textarea { width:100%; min-height:340px; font:12px/1.5 Consolas,Monaco,monospace; white-space:pre; resize:vertical; }
 #bsJsonEditor p {font-size:.8rem; color:#475569; margin:6px 0;}
+</style><style id="codex-v3-style">
+/* CODEX ULTIMA — Pelle V3 (modifica esclusivamente la presentazione).
+   Icone menu da Game-icons.net / Lorc, CC BY 3.0. */
+:root{
+ --fu-primary:#203f35;--fu-secondary:#356454;--fu-accent:#d5a467;
+ --fu-bg:#f3efe5;--fu-card:#fffdf6;
+ --fu-header:linear-gradient(100deg,#12372e 0%,#2d6553 100%);
+ --fu-border:#cdd5c9;
+}
+body{background:var(--fu-bg);color:#293a32;font-family:Georgia,'Times New Roman',serif;padding:22px 22px 22px 20px}
+.container{max-width:1280px;margin:0 12px 0 258px}
+.suite-header{background:var(--fu-header);border-radius:0;border-bottom:3px solid #d5a467;
+ padding:21px 26px;box-shadow:0 3px 11px rgba(14,48,38,.14);margin-bottom:20px}
+.suite-title{font:700 29px/1.1 Georgia,serif;letter-spacing:1.9px}
+.suite-sub{font-size:11px;letter-spacing:1.4px;opacity:.92;text-transform:uppercase}
+.tabs-nav{position:fixed;top:20px;bottom:20px;left:15px;width:232px;overflow:auto;
+ margin:0;padding:16px 10px 20px;background:#1a332d;border:1px solid #466b5c;
+ border-radius:3px;box-shadow:0 5px 16px rgba(0,0,0,.12);display:flex;flex-direction:column;gap:4px;z-index:90}
+.tabs-nav:before{content:'STRUMENTI DEL GM';display:block;color:#deb57a;font:700 11px/1.2 'Segoe UI',sans-serif;letter-spacing:2px;margin:7px 7px 13px}
+.tab-btn,.tab-btn:hover{font:600 12px/1.25 'Segoe UI',Tahoma,sans-serif;background:transparent;color:#e4e9e1;
+ border:0;border-left:3px solid transparent;border-radius:1px;padding:12px 9px;
+ text-align:left;width:100%;display:flex;align-items:center;gap:10px;justify-content:flex-start;transition:background .12s}
+.tab-btn:hover{background:#254b40}
+.tab-btn.active{background:#315c4d;border:0;border-left:3px solid #dfb678;color:#fff4d8}
+.codex-menu-icon{height:20px;width:20px;flex-shrink:0;fill:currentColor;padding:2px;
+ background:rgba(255,255,255,.07);border:1px solid rgba(226,220,172,.35);border-radius:2px}
+.control-panel{background:#244b3e;color:#f7f5ea;border:1px solid #3c7260;border-top:3px solid #cba36b;
+ border-radius:3px;padding:16px 19px;box-shadow:0 2px 6px rgba(0,0,0,.07)}
+.control-row{gap:12px}
+.checkbox-label{border-radius:2px;background:rgba(255,255,255,.07)}
+.codex-db-panel{border-radius:3px;border-left:4px solid #cba36b;background:#fffcf4;box-shadow:0 1px 5px rgba(20,40,31,.05)}
+.fultimator-sheet,.item-card,.bs-card{border:1px solid #b8c5b7;border-radius:3px;background:#fffdf7;
+ box-shadow:0 3px 11px rgba(15,38,27,.08)}
+.sheet-banner{background:linear-gradient(90deg,#1d5140,#356b57);border-bottom:3px solid #d2a968}
+.sheet-banner h1{font-family:Georgia,serif;font-size:21px;letter-spacing:.3px}
+.section-title{background:#e8ebe2;color:#23483b;border:0;border-bottom:1px solid #bec9bb;
+ border-left:3px solid #c6995a;letter-spacing:.4px;text-transform:uppercase}
+button{border-radius:3px;background:#2c654e;color:#fffdf6}
+button.secondary{background:#456d69}button.dark-btn{background:#52645b}
+.sub-pill-btn{background:#edece2;color:#285341;border:1px solid #bac8b8;border-radius:3px}
+.sub-pill-btn.active{background:#315e4d;color:#fff;border-color:#315e4d}
+.bs-card h3{background:linear-gradient(90deg,#1e4d3e,#376c58);border-bottom:2px solid #d2a968}
+.bs-table th,.fu-table th{background:#255342;color:#fbf5e8}
+.bs-form input,.bs-form select,.bs-form textarea,input[type=text],input[type=number],select,textarea{
+ background:#fffdf7;border-color:#b4c4b8;border-radius:2px;color:#243c31}
+.attr-card,.class-row{border-radius:2px;background:#faf9f2;border-color:#cdd6cb}
+.stat-pill{border-radius:2px}.sheet-section{background:#fffdf7}
+.codex-db-preview,.bs-native-section{border-radius:2px;background:#f7f7ef}
+.codex-db-title{letter-spacing:.25px}
+@media (max-width:1080px){body{padding:10px}.container{max-width:none;margin:0 0 0 224px}.tabs-nav{width:205px;left:10px;top:10px;bottom:10px}.tab-btn{font-size:11px;padding:10px 7px}}
+@media (max-width:790px){
+ .container{margin:0;width:100%}.tabs-nav{position:relative;top:auto;bottom:auto;left:auto;width:100%;height:auto;
+ overflow:visible;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:6px;margin-bottom:12px}
+ .tabs-nav:before{grid-column:1/-1;margin:4px 5px 6px}.tab-btn,.tab-btn:hover{font-size:11px;padding:9px 5px;line-height:1.15}
+ .suite-title{font-size:23px}.suite-header{padding:17px 18px}.control-panel{padding:14px}
+ .sheet-section{padding:12px}.grid-2{grid-template-columns:1fr}
+}
+@media(max-width:480px){body{padding:7px}.tab-btn{font-size:10px}.tab-btn .codex-menu-icon{width:17px;height:17px}
+ .control-panel,.sheet-section{padding:10px}.sheet-banner{padding:12px}.stats-bar{grid-template-columns:repeat(2,1fr)}
+ .bs-form{grid-template-columns:1fr}.grid-3,.grid-4,.grid-5{grid-template-columns:1fr}
+}
 </style>
 </head>
-<body>
+<body><svg aria-hidden="true" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs><symbol id="gi-open-book" viewBox="0 0 512 512"><path fill="currentColor" d="M149.688 85.625c-1.234.005-2.465.033-3.72.063-33.913.806-75.48 10.704-127.25 33.718V362.78c60.77-28.82 106.718-37.067 144.22-33.092 33.502 3.55 59.685 16.66 83.562 31.187v-242.97c-23.217-17.744-50.195-30.04-85.97-32-3.52-.192-7.142-.296-10.843-.28zm211.968 0c-3.7-.016-7.322.088-10.844.28-35.773 1.96-62.75 14.256-85.968 32v242.97c23.876-14.527 50.06-27.637 83.562-31.188 37.502-3.974 83.45 4.272 144.22 33.094V119.407c-51.77-23.014-93.337-32.912-127.25-33.72-1.255-.028-2.486-.056-3.72-.06zm5.72 261.78c-1.038-.002-2.074.017-3.095.033-4.808.075-9.43.37-13.905.843-33.932 3.597-59.603 17.976-85.53 34.44v.28c-6.554-1.99-13.02-2.37-19.408-.97-25.566-16.177-51.003-30.202-84.468-33.75-5.595-.592-11.44-.883-17.564-.842-32.04.213-71.833 9.778-124.687 35.937v42.53c60.77-28.823 106.714-37.067 144.218-33.092 18.545 1.965 34.837 6.845 49.75 13.28-4.682 6.064-9.308 13.268-13.875 21.688h117.156c-5.93-8.22-11.798-15.414-17.626-21.56 14.996-6.503 31.39-11.43 50.062-13.408 37.503-3.974 83.448 4.27 144.22 33.094v-42.53c-53.16-26.31-93.115-35.863-125.25-35.97z"/></symbol><symbol id="gi-crossed-swords" viewBox="0 0 512 512"><path fill="currentColor" d="M19.75 14.438c59.538 112.29 142.51 202.35 232.28 292.718l3.626 3.75.063-.062c21.827 21.93 44.04 43.923 66.405 66.25-18.856 14.813-38.974 28.2-59.938 40.312l28.532 28.53 68.717-68.717c42.337 27.636 76.286 63.646 104.094 105.81l28.064-28.06c-42.47-27.493-79.74-60.206-106.03-103.876l68.936-68.938-28.53-28.53c-11.115 21.853-24.413 42.015-39.47 60.593-43.852-43.8-86.462-85.842-130.125-125.47-.224-.203-.432-.422-.656-.625C183.624 122.75 108.515 63.91 19.75 14.437zm471.875 0c-83.038 46.28-154.122 100.78-221.97 161.156l22.814 21.562 56.81-56.812 13.22 13.187-56.438 56.44 24.594 23.186c61.802-66.92 117.6-136.92 160.97-218.72zm-329.53 125.906l200.56 200.53c-4.36 4.443-8.84 8.793-13.405 13.032L148.875 153.53l13.22-13.186zm-76.69 113.28l-28.5 28.532 68.907 68.906c-26.29 43.673-63.53 76.414-106 103.907l28.063 28.06c27.807-42.164 61.758-78.174 104.094-105.81l68.718 68.717 28.53-28.53c-20.962-12.113-41.08-25.5-59.937-40.313 17.865-17.83 35.61-35.433 53.157-52.97l-24.843-25.655-55.47 55.467c-4.565-4.238-9.014-8.62-13.374-13.062l55.844-55.844-24.53-25.374c-18.28 17.856-36.602 36.06-55.158 54.594-15.068-18.587-28.38-38.758-39.5-60.625z"/></symbol><symbol id="gi-magic-swirl" viewBox="0 0 512 512"><path fill="currentColor" d="M247.79 18.734C137.967 17.596 19.874 96.94 19.73 244.53l21.403-51.395c-9.485 72.28-7.75 147.236 38.79 202.502L38.2 377.355c39.24 69.774 126.333 90.976 200.855 92.51C124.11 429.9 67.87 342.277 63.912 246.492c-6.722-211.78 260.658-217.694 340.78-75.77-3.417-19.492-8.623-38.426-15.618-56.11 77.406 89.155 59.293 214.875-21.29 253.036-24.25 3.95-48.93 12.06-60.954 19-58.548 33.802-6.27 126.536 53.225 92.188 9.44-5.45 23.404-17.303 36.494-31.352 64.36-59.52 98.1-118.24 93.108-188.94-6.52 29.1-19.175 57.904-35.623 84.683 63.158-146.822 7.956-263.89-144.838-301.354 12.097 5.835 23.503 13.63 33.873 23.36-57.415-23.752-131.123-22.62-186.884 3.505 28.066-26.2 64.776-43.73 102.2-49.642-3.52-.205-7.054-.325-10.597-.362zm-19.74 160.202l-19.843 100.566c-2.958 3.81-5.64 6.852-9.033 9.94l-25.688-49.096-22.705 11.93 31.37 60.945c4.48 11.474 10.02 20.68 15.162 28.524 28.063 42.803 64.547 35.252 95.303 9.555l87.28-48.452-12.71-22.498-66.136 36.94c-1.517-3.154-3.266-6.552-5.056-9.51l67.818-64.96-17.54-18.695-66.47 63.762c-2.356-2.318-4.238-4.527-6.765-6.54l45.084-78.085-22.733-13.127-45.864 78.297c-3.79-1.31-7.72-2.2-11.595-2.745l15.656-81.896-25.533-4.854z"/></symbol><symbol id="gi-stone-crafting" viewBox="0 0 512 512"><path fill="currentColor" d="M352.75 39.47l-33.094 83.374 111.156 111.28 58.22-58.28L352.75 39.47zm-160.344 5.218c-98.25 66.974-166.87 161.246-169.47 288.906 62.25-119.817 162.457-225.092 255.22-269.75l-85.75-19.157zM97.75 60.156L68.187 89.72c7.276 6.96 14.53 13.893 21.813 20.843 8.887-10.39 18.37-20.35 28.313-29.907l-20.563-20.5zm353.813 0L425.688 86l28.718 28.75c8.91-8.36 17.822-16.728 26.72-25.094l-29.563-29.5zm-263.938 89.75c-9.44 8.552-18.824 17.596-28.063 27.063 25.263 24.13 50.526 48.323l26.188-26.126-73.813-73.688zm153.313 20.72L68 443.155l29.313 29.22c83.48-96.13 175.757-186.498 269.812-275.532l-26.188-26.22zm-28.25 104.155c-8.692 8.42-17.35 16.853-25.97 25.314 55.896 55.38 111.166 112.353 165.157 172.437l29.438-29.374L312.688 274.78z"/></symbol><symbol id="gi-scroll-unfurled" viewBox="0 0 512 512"><path fill="currentColor" d="M103.432 17.844c-1.118.005-2.234.032-3.348.08-2.547.11-5.083.334-7.604.678-20.167 2.747-39.158 13.667-52.324 33.67-24.613 37.4 2.194 98.025 56.625 98.025.536 0 1.058-.012 1.583-.022v.704h60.565c-10.758 31.994-30.298 66.596-52.448 101.43-2.162 3.4-4.254 6.878-6.29 10.406l34.878 35.733-56.263 9.423c-32.728 85.966-27.42 182.074 48.277 182.074v-.002l9.31.066c23.83-.57 46.732-4.298 61.325-12.887 4.174-2.458 7.63-5.237 10.467-8.42h-32.446c-20.33 5.95-40.8-6.94-47.396-25.922-8.956-25.77 7.52-52.36 31.867-60.452 5.803-1.93 11.723-2.834 17.565-2.834v-.406h178.33c-.57-44.403 16.35-90.125 49.184-126 23.955-26.176 42.03-60.624 51.3-94.846l-41.225-24.932 38.272-6.906-43.37-25.807h-.005l.002-.002.002.002 52.127-8.85c-5.232-39.134-28.84-68.113-77.37-68.113C341.14 32.26 222.11 35.29 149.34 28.496c-14.888-6.763-30.547-10.723-45.908-10.652zm.464 18.703c13.137.043 27.407 3.804 41.247 10.63l.033-.07c4.667 4.735 8.542 9.737 11.68 14.985H82.92l10.574 14.78c10.608 14.83 19.803 31.99 21.09 42.024.643 5.017-.11 7.167-1.814 8.836-1.705 1.67-6.228 3.875-15.99 3.875-40.587 0-56.878-44.952-41.012-69.06C66.238 46.64 79.582 39.22 95.002 37.12c2.89-.395 5.863-.583 8.894-.573zM118.5 80.78h46.28c4.275 15.734 3.656 33.07-.544 51.51H131.52c1.9-5.027 2.268-10.574 1.6-15.77-1.527-11.913-7.405-24.065-14.62-35.74zm101.553 317.095c6.44 6.84 11.192 15.31 13.37 24.914 3.797 16.736 3.092 31.208-1.767 43.204-4.526 11.175-12.576 19.79-22.29 26h237.19c14.448 0 24.887-5.678 32.2-14.318 7.312-8.64 11.2-20.514 10.705-32.352-.186-4.473-.978-8.913-2.407-13.18l-69.91-8.205 42.017-20.528c-8.32-3.442-18.64-5.537-31.375-5.537H220.053zm-42.668.506c-1.152-.003-2.306.048-3.457.153-2.633.242-5.256.775-7.824 1.63-15.11 5.02-25.338 21.54-20.11 36.583 3.673 10.57 15.347 17.71 25.654 13.938l1.555-.57h43.354c.946-6.36.754-13.882-1.358-23.192-3.71-16.358-20.543-28.483-37.815-28.54z"/></symbol><symbol id="gi-hourglass" viewBox="0 0 512 512"><path fill="currentColor" d="M92.656 19.188v41.5h331.72v-41.5H92.655zM119.5 79.374V433.53h22.28V79.376H119.5zm46.594 0c3.212 43.324 13.312 82.022 27.78 110.906 17.685 35.304 40.845 54.75 64.064 54.75 23.218 0 46.346-19.446 64.03-54.75 14.47-28.883 24.57-67.58 27.782-110.905H166.094zm209.156 0V433.53h22.28V79.376h-22.28zm-117.313 185.22c-23.218 0-46.378 19.415-64.062 54.717-14.835 29.614-25.098 69.562-28.03 114.22H350c-2.933-44.658-13.197-84.606-28.03-114.22-17.686-35.302-40.814-54.718-64.033-54.718zM92.657 452.218v41.467h331.718V452.22H92.655z"/></symbol><symbol id="gi-wooden-sign" viewBox="0 0 512 512"><path fill="currentColor" d="M240.03 35.938c-1.08.01-2.168.062-3.25.124-8.644.502-17.16 2.8-22.5 5.97-5.336 3.167-7.018 5.72-6.81 9.593v.25l.78 28.156 59.97-1.28-.876-31.844c-.148-3.014-1.806-5.15-7.47-7.593C255.63 37.48 249.63 36.27 243.25 36c-1.063-.045-2.138-.074-3.22-.063zm224.94 57.218L33.593 102.53l1.375 62 154.655 4.064-148.156 9.72-2.907 98.81 1.406.313 8.06 1.844-.843 8.22-6.906 67.47 429.533-9.283L464.219 283l-140.376-3.656 139.22-9.156-8.877-99.407-138.875-3.624 151.032-9.937-1.375-64.064zM276.31 368.562l-59.875 1.282L220 495.78h59.844l-3.53-127.217z"/></symbol><symbol id="gi-stone-tablet" viewBox="0 0 512 512"><path fill="currentColor" d="M206.355 24.53L23.982 171.567l.086.373h-.013l-5.7 124.037 131.676 82.55L245.66 492.14l63.94-8.59 109.808-109.587 72.772-35.453.953-70.24 1.186-50.508L327.75 104.63l-33.41 14.46-3.46 29.756-18.566-2.16 3.21-27.598-46.934-7.715-21.106 28.844-15.082-11.037 27.887-38.11 65.273 10.73-.13.78 25.2-10.908-51.485-64.012-52.793-3.13zM40.605 218.886l117.91 74.13 49.065-9.7-14.14-13.71 13.01-13.42 39.75 38.545-71.942 14.223-18.918 50.844-117.817-73.86 3.082-67.052zm362.754 59.068l44.382 20.55 26.463-12.92-.56 41.165-50.293 24.504 9.59-39.008-37.434-17.332 7.85-16.96zm-211.534 37.373l78.108 93-24.81 54.158-75.405-89.59.602.225 21.504-57.794zm218.403 11.028l-9.896 40.24-89.69 89.51 19.092-49.204 80.493-80.546zm-102.293 85.064l-21.904 56.44-24.312 3.267 26.118-57.01 20.1-2.697z"/></symbol><symbol id="gi-potion-ball" viewBox="0 0 512 512"><path fill="currentColor" d="M94.055 21.9L18.998 96.96l42.727 23.6-26.98 26.952L142.35 212.39c-40.443 70.148-30.72 161.07 29.2 220.958 71.605 71.606 187.737 71.587 259.356 0 71.62-71.587 71.642-187.654.037-259.22-59.915-150.896-69.57-221.084-29.177L144.95 37.415l-8.44 8.432-18.588 18.57L94.055 21.9zm47.224 45.598l62.337 103.275 8.098-5.248c44.21-28.663 99.014-34.044 147.166-16.078-1.16-.026-2.328-.04-3.503-.04-38.988 0-70.594 14.807-70.594 33.073 0 18.27 31.606 33.075 70.594 33.075 31.53 0 58.225-9.684 67.287-23.05 15.942 17.34 27.492 37.224 34.65 58.253-7.76-3.387-18.28-6.706-30.902-9.563-31.383-7.1-75.547-11.615-124.305-11.615-48.757 0-92.92 4.514-124.304 11.615-13.71 3.102-24.997 6.75-32.893 10.438 4.34-12.997 10.343-25.568 18.018-37.383l5.263-8.104-103.33-62.3 13.894-13.88 46.937 25.923 27.914-27.915-26.18-46.635 13.855-13.842zm-1.087 201.287c.482.28.982.56 1.506.84 7.89 4.22 20.41 8.487 36.103 12.037 31.383 7.1 75.547 11.615 124.304 11.615 48.758 0 92.922-4.514 124.305-11.615 15.687-3.55 28.203-7.813 36.094-12.033 1.236 5.837 2.153 11.727 2.746 17.643-9.432 4.277-21.204 7.893-35.074 11.032-33.205 7.513-78.27 12.037-128.07 12.037-49.802 0-94.866-4.524-128.07-12.037-14.67-3.32-27-7.17-36.69-11.776.625-5.952 1.57-11.876 2.845-17.745z"/></symbol><symbol id="gi-skull-crossed-bones" viewBox="0 0 512 512"><path fill="currentColor" d="M425.344 22.22c-9.027.085-18.7 5.826-24.344 19.405-11.143 26.803-31.93 59.156-58.563 93.47 10.57 8.694 19.85 18.92 27.5 30.31 35.1-26.57 68.882-46.81 98.125-56.75 44.6-15.16 12.02-69.72-35.343-35.343 26.91-27.842 11.107-51.27-7.376-51.093zm-341.22.03c-18.5.378-37.604 23.962-16.343 49.875C31.523 38.635-.802 85.48 37.095 102.813c28.085 12.844 62.54 35.66 99.062 64.343 8.125-12.5 18.207-23.61 29.78-32.937-26.782-35.743-48.44-69.835-61.78-98.47-4.515-9.69-12.22-13.66-20.03-13.5zm169.5 99.688c-67.104 0-121.31 54.21-121.31 121.312 0 44.676 24.04 83.613 59.905 104.656v56.406h18.718v-47.468c5.203 1.95 10.576 3.552 16.093 4.78v42.688h18.69v-40.03c2.614.167 5.247.25 7.905.25 2.637 0 5.25-.086 7.844-.25v40.03h18.686v-42.687c5.52-1.226 10.89-2.834 16.094-4.78v47.467h18.688V347.97c35.92-21.03 60-60.003 60-104.72 0-67.105-54.208-121.313-121.313-121.313zm-66.874 88.218c19.88 0 36 16.12 36 36s-16.12 36-36 36-36-16.12-36-36 16.12-36 36-36zm133.563 0c19.878 0 36 16.12 36 36s-16.122 36-36 36c-19.88 0-36-16.12-36-36s16.12-36 36-36zm-66.72 52.344l29.938 48.188h-59.874l29.938-48.188zm-107.28 70.563c-40.263 32.472-78.546 58.41-109.22 72.437-37.896 17.334-5.57 64.146 30.688 30.656-30.237 36.854 21.167 69.05 36.376 36.406 15.072-32.352 40.727-71.7 72.438-112.5-11.352-7.506-21.564-16.603-30.28-27zm213.156 1.718c-8.155 9.415-17.542 17.72-27.908 24.69 31.846 39.39 56.82 76.862 69.438 107.217 17.203 41.383 71.774 9.722 31.72-31.718 47.363 34.376 79.94-20.185 35.342-35.345-32.146-10.926-69.758-34.3-108.593-64.844z"/></symbol><symbol id="dmg-fisico" viewBox="-60 -120 1200 1200"><g transform="matrix(1 0 0 -1 0 1024)"><path fill="currentColor" d="M2 61q1 -26 18 -43t43 -18q23 1 39 14.5t20 35.5l-69 70q-22 -4 -36 -20t-15 -39v0zM96 132q3 -2 19 -18l18 -18q62 26 107.5 68.5t78.5 99.5q-27 26 -53 54q-113 -72 -170 -186v0zM137 656q1 -7 5 -55l4 -55q77 -127 175 -228t223 -170l110 -9l-40 94l-79 -7l-6 4 q-94 57 -171.5 130.5t-129.5 171.5l-2 5l6 78zM279 523q19 -32 41 -61q78 75 169.5 137.5t185.5 106.5l51 24l-24 -50q-45 -94 -107 -185t-136 -169q30 -23 62 -44q153 165 280.5 356t220.5 386q-194 -92 -386 -220t-357 -281v0zM345 431q38 -43 82 -80q62 64 115.5 138.5 t95.5 153.5q-78 -42 -153.5 -96t-139.5 -116v0z"/></g></symbol><symbol id="dmg-aria" viewBox="-60 -120 1200 1200"><g transform="matrix(1 0 0 -1 0 1024)"><path fill="currentColor" d="M314 1024h-28q543 -93 373 -327t-658 -158v-62q353 -70 585.5 74.5t134.5 325.5q121 -106 10 -299t-477 -262q130 29 237 91t168 151v0q-128 -121 -305 -163.5t-353 -16.5v-147q171 -30 354 20.5t327 190.5q-110 -150 -297.5 -232.5t-383.5 -73.5v-135q621 25 881 312.5 t43 533.5q125 -265 -105.5 -489.5t-555.5 -239.5q419 91 558.5 397.5t-169.5 469.5q-140 38 -339 39v0z"/></g></symbol><symbol id="dmg-fulmine" viewBox="-60 -120 1200 1200"><g transform="matrix(1 0 0 -1 0 1024)"><path fill="currentColor" d="M8 1024q29 -25 235 -199l235 -199h-273l249 -192h-300l500 -385l-181 257h147l397 -306l-381 541h187l-332 483h-483z"/></g></symbol><symbol id="dmg-ombra" viewBox="-60 -120 1200 1200"><g transform="matrix(1 0 0 -1 0 800)"><path fill="currentColor" d="M940 577q-6 54 -27 93q-50 94 -161 97q72 -55 72 -137q0 -17 -3 -31q-19 -69 -126 -118q-84 48 -187 48q-109 0 -196 -53q-117 50 -137 123q-4 14 -4 31q0 82 73 137q-112 -3 -161 -97q-21 -39 -28 -93q-9 -157 134 -236q-36 -71 -36 -141q0 -75 45 -133.5t127 -88.5 q25 -132 42 -132q13 0 41 54q7 -1 11 -2q27 -2 41 10q20 -15 45 -15t44 14q14 -11 39 -9l14 2q28 -52 41 -52q16 0 41 128q86 30 132 89t46 135q0 74 -41 150q128 80 119 227zM357 112q-40 0 -68.5 33.5t-28.5 80.5t28.5 80.5t68.5 33.5t68.5 -33.5t28.5 -80.5t-28.5 -80.5 t-68.5 -33.5zM508 15q-24 0 -35 14q-7 7 -7 19q0 18 14 36.5t27 18.5q14 0 25.5 -20t11.5 -39q0 -29 -36 -29zM649 112q-40 0 -68.5 33.5t-28.5 80.5t28.5 80.5t68.5 33.5q41 0 69.5 -33.5t28.5 -80.5t-28.5 -80.5t-69.5 -33.5z"/></g></symbol><symbol id="dmg-terra" viewBox="-60 -120 1200 1200"><g transform="matrix(1 0 0 -1 0 1024)"><path fill="currentColor" d="M447 1024q-22 -7 -175 -54l-175 -54l-63 -240l126 57l39 -172l-82 73l-62 -70l307 -297l38 158l142 -425l350 57l99 444l-184 325zM321 915q-4 -5 -30 -44l-31 -43l-7 -161l-59 195zM360 711q15 -21 124 -170l123 -169l229 -74l-234 2l-242 279v132zM120 353 q20 -21 153 -167l154 -168l-13 144l-294 191v0z"/></g></symbol><symbol id="dmg-fuoco" viewBox="-60 -120 1200 1200"><g transform="matrix(1 0 0 -1 0 1024)"><path fill="currentColor" d="M159 1023q-10 0 -19 -1q-79 -12 -116 -80.5t-16 -162.5q11 -45 33 -82v0q5 -7 11 -14q19 -19 41.5 -22t38 12.5t13 39t-21.5 44.5q-2 -13 -11.5 -21t-23.5 -8t-24 10t-11 25q0 6 2 11q16 36 46.5 61t72.5 33q50 9 93.5 -10t70.5 -58q14 -43 12 -77q-2 -32 -12 -62.5 t-25 -62.5q-21 -45 -37.5 -100t-11.5 -127q2 -96 49.5 -179.5t135.5 -137.5q140 -78 286 -40.5t231 172.5q78 140 41 286t-173 232q-43 25 -89 38q74 -59 96 -147t-16 -175q-2 14 -5 28q-26 91 -101.5 136.5t-167.5 25.5q-29 -9 -54 -24q61 7 109 -24t64 -90 q15 -65 -16.5 -118.5t-95.5 -71.5q-33 -8 -65 -3q-24 9 -47 22q-48 29 -79 72q-28 53 -33 104t15 102l1 2q15 33 27 67t14 73q1 30 -6 63q-2 20 -7 40q-23 87 -84 142.5t-135 56.5v0zM774 898q-48 1 -86.5 -32t-59.5 -102q57 55 179.5 6t216.5 -216q-24 166 -96.5 254.5 t-153.5 89.5v0z"/></g></symbol><symbol id="dmg-ghiaccio" viewBox="-60 -120 1200 1200"><g transform="matrix(1 0 0 -1 0 1024)"><path fill="currentColor" d="M69 256q12 -7 99 -57l98 -57l47 155l115 -67l-111 -118l195 -112l196 113l-111 118l116 66l47 -154l195 113v225l-157 -37v134l157 -37v227l-195 112l-46 -154l-116 67l111 117l-197 114l-196 -113l111 -118l-115 -67l-47 155l-196 -113v-228l157 37v-132l-157 36v-225v0 zM319 319q1 4 8 25l7 24l137 69l8 -153l-35 -37l-125 72v0v0zM249 439v72v71l51 12l129 -84l-129 -83l-51 12v0zM581 248q-2 2 -17 18l-17 18l9 154l136 -70l14 -47l-125 -73v0v0zM333 655q-1 3 -7 24l-8 24l125 73l35 -37l-8 -152l-137 68v0v0zM601 510q8 5 64 42l63 42 l47 -11v-145l-47 -11l-127 83v0v0zM557 587q0 9 -4 76l-5 76l34 36l125 -72l-14 -47l-136 -69v0v0z"/></g></symbol><symbol id="dmg-luce" viewBox="-60 -120 1200 1200"><g transform="matrix(1 0 0 -1 0 1024)"><path fill="currentColor" d="M73 1024q16 -20 125 -156l125 -156q-38 -32 -60 -78l-262 124v-136l245 -41q-3 -20 -3 -40q0 -12 1 -23l-156 -59l171 -2q14 -33 37 -60l-295 -284v-113h102l228 364q38 -29 86 -40l-51 -324h225l-88 322q28 6 53 17l80 -91l-46 111q23 15 41 36l393 -317v236l-357 138 q14 31 18 67l182 56l-187 15q-7 32 -23 60l367 189v175l-395 -326q-17 20 -38 34l33 83l-65 -64q-31 15 -66 19l46 264h-87l3 -262q-63 -3 -112 -36l-184 298h-86z"/></g></symbol><symbol id="dmg-veleno" viewBox="-60 -120 1200 1200"><g transform="matrix(1 0 0 -1 0 800)"><path fill="currentColor" d="M276 221v-15q0 -28 19 -47t47 -21q29 -2 43 10q22 -16 49 -16q25 0 46 15q14 -11 41 -9q28 3 47 21.5t19 46.5v11q108 28 167 94q57 63 57 149q0 19 -4 40q-20 128 -118 211q-103 89 -251 89t-251 -88q-98 -84 -117 -212q-4 -21 -4 -40q0 -84 55 -147t155 -92zM587 605 q43 0 72.5 -34.5t29.5 -83.5t-29.5 -83.5t-72.5 -34.5q-42 0 -71.5 34.5t-29.5 83.5t29.5 83.5t71.5 34.5zM438 360q14 0 26.5 -21t12.5 -40q0 -29 -38 -29q-25 0 -37 13q-7 8 -7 20q0 19 14.5 38t28.5 19zM280 605q42 0 72 -34.5t30 -83.5t-30 -83.5t-72 -34.5t-72 34.5 t-30 83.5t30 83.5t72 34.5zM703 -45l-133 49l135 49q34 -22 63 -22q32 0 42 33q2 7 2 15q0 42 -54 45q22 22 22 43q0 22 -23 37q-12 6 -25 6q-44 0 -60 -71l-234 -87l-234 85q-16 73 -60 73q-13 0 -25 -6q-22 -15 -22 -37q0 -21 22 -43q-55 -3 -55 -45q0 -8 2 -15 q11 -33 42 -33q29 0 63 22l136 -49l-134 -48q-35 25 -62 25q-32 0 -45 -33q-2 -7 -2 -15q0 -42 55 -45q-22 -22 -22 -43q0 -22 22 -37q14 -8 27 -8q41 0 59 70l233 85l233 -85q18 -70 60 -70q12 0 26 8q23 15 23 37q0 21 -22 43q54 3 54 45q0 8 -2 15q-12 33 -44 33 q-27 0 -63 -26z"/></g></symbol></defs></svg>
 
 <div class="container">
   <header class="suite-header">
     <h1 class="suite-title">CODEX ULTIMA - Suite per Game Master</h1>
-    <p class="suite-sub">Strumenti per Fabula Ultima · v1.1.1</p>
+    <p class="suite-sub">Strumenti per Fabula Ultima · v1.2.0 (restyling V3)</p>
   </header>
 <!-- Backup/ripristino esclusivamente dei dati personali (localStorage) -->
 <section class="codex-db-panel" aria-label="Gestione Database Personale">
@@ -208,16 +269,16 @@
 
   <!-- NAVIGAZIONE A 5 SCHEDE -->
   <div class="tabs-nav">
-    <button class="tab-btn active" onclick="switchTab('tab-pc', this)">👤 1. Generatore PG</button>
-    <button class="tab-btn" onclick="switchTab('tab-rewards', this)">🎁 2. Ricompense & Materiali</button>
-    <button class="tab-btn" onclick="switchTab('tab-custom-rew', this)">🛠️ 3. Ricompense Personalizzate</button>
-    <button class="tab-btn" onclick="switchTab('tab-spells', this)">✨ 4. Incantesimi Personali</button>
-    <button class="tab-btn" onclick="switchTab('tab-travel', this)">🧭 5. Scoperte & Pericoli</button>
-      <button class="tab-btn" onclick="switchTab('tab-bestiary', this)">🐉 6. Bestiario & Incontri</button>
-      <button class="tab-btn" onclick="switchTab('tab-gimmick', this)">🌋 7. Gimmick Scontri</button>
-      <button class="tab-btn" onclick="switchTab('tab-narr', this)">📜 8. Spunti di Trama</button>
-      <button class="tab-btn" onclick="switchTab('tab-dungeon', this)">🗝️ 9. Dungeon Casuale</button>
-      <button class="tab-btn" onclick="switchTab('tab-villain', this)">😈 10. Villain Tracker</button>
+    <button class="tab-btn active" onclick="switchTab('tab-pc', this)"><svg class="codex-menu-icon" aria-hidden="true" viewBox="0 0 512 512"><use href="#gi-open-book"/></svg><span>1. Generatore PG</span></button>
+    <button class="tab-btn" onclick="switchTab('tab-rewards', this)"><svg class="codex-menu-icon" aria-hidden="true" viewBox="0 0 512 512"><use href="#gi-crossed-swords"/></svg><span>2. Ricompense & Materiali</span></button>
+    <button class="tab-btn" onclick="switchTab('tab-custom-rew', this)"><svg class="codex-menu-icon" aria-hidden="true" viewBox="0 0 512 512"><use href="#gi-stone-crafting"/></svg><span>3. Ricompense Personalizzate</span></button>
+    <button class="tab-btn" onclick="switchTab('tab-spells', this)"><svg class="codex-menu-icon" aria-hidden="true" viewBox="0 0 512 512"><use href="#gi-magic-swirl"/></svg><span>4. Incantesimi Personali</span></button>
+    <button class="tab-btn" onclick="switchTab('tab-travel', this)"><svg class="codex-menu-icon" aria-hidden="true" viewBox="0 0 512 512"><use href="#gi-wooden-sign"/></svg><span>5. Scoperte & Pericoli</span></button>
+      <button class="tab-btn" onclick="switchTab('tab-bestiary', this)"><svg class="codex-menu-icon" aria-hidden="true" viewBox="0 0 512 512"><use href="#gi-skull-crossed-bones"/></svg><span>6. Bestiario & Incontri</span></button>
+      <button class="tab-btn" onclick="switchTab('tab-gimmick', this)"><svg class="codex-menu-icon" aria-hidden="true" viewBox="0 0 512 512"><use href="#gi-hourglass"/></svg><span>7. Gimmick Scontri</span></button>
+      <button class="tab-btn" onclick="switchTab('tab-narr', this)"><svg class="codex-menu-icon" aria-hidden="true" viewBox="0 0 512 512"><use href="#gi-scroll-unfurled"/></svg><span>8. Spunti di Trama</span></button>
+      <button class="tab-btn" onclick="switchTab('tab-dungeon', this)"><svg class="codex-menu-icon" aria-hidden="true" viewBox="0 0 512 512"><use href="#gi-stone-tablet"/></svg><span>9. Dungeon Casuale</span></button>
+      <button class="tab-btn" onclick="switchTab('tab-villain', this)"><svg class="codex-menu-icon" aria-hidden="true" viewBox="0 0 512 512"><use href="#gi-potion-ball"/></svg><span>10. Villain Tracker</span></button>
   </div>
 
   <!-- PANNELLO CONTROLLI GLOBALE (Manuali Attivi) -->
@@ -566,7 +627,7 @@
             <label>Sfida<select id="bsE_df"><option value="-1">Facile (PG − 1 soldati)</option><option value="0" selected>Media (= PG soldati)</option><option value="1">Difficile (PG + 1 soldati)</option></select></label>
             <label>Scarto di livello<select id="bsE_win"><option value="5">Entro 5 livelli</option><option value="10">Fino a +10 (minaccia seria)</option></select></label>
             <label>Boss / Cattivi<select id="bsE_boss"><option value="0">Escludi</option><option value="1">Includi</option></select></label>
-            <label>Fonte<select id="bsE_src"><option value="">Ufficiali + miei</option><option value="off">Solo ufficiali</option></select></label>
+            <label>Fonte<select id="bsE_src"><option value="">Ufficiali + community + miei</option><option value="off">Solo ufficiali</option></select></label>
           </div>
           <div class="btn-group"><button onclick="bsGenEncounter()">🎲 Genera incontro</button></div>
           <div id="bsEncounter"></div>
@@ -1271,13 +1332,18 @@ const bsEsc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&am
 const bsPick = a => a[Math.floor(Math.random() * a.length)];
 function bsLoad() { try { const r = JSON.parse(localStorage.getItem(BS_KEY) || "[]"); BS_CUSTOM = Array.isArray(r) ? r : []; } catch (e) { BS_CUSTOM = []; } }
 function bsSave() { let ok = true; try { localStorage.setItem(BS_KEY, JSON.stringify(BS_CUSTOM)); } catch (e) { ok = false; } bsCounter(); return ok; }
-function bsCounter() { document.getElementById("bsCounter").textContent = BESTIARY_DB.length + " ufficiali · " + BS_CUSTOM.length + " miei"; }
+function bsCounter() {
+  // La provenienza fanmade non va conteggiata fra le creature ufficiali.
+  const fan = BESTIARY_DB.filter(c => c.src === "spelunca").length;
+  document.getElementById("bsCounter").textContent = (BESTIARY_DB.length - fan) + " ufficiali" +
+    (fan ? " · " + fan + " community" : "") + " · " + BS_CUSTOM.length + " miei";
+}
 // Normalizza una creatura ufficiale nel formato NPC esportabile
 function bsNorm(c) {
   if (c.dataType === "npc") return c;
   return {dataType:"npc", name:c.name, lvl:c.lvl, species:c.species, rank:c.rank, champN:c.champN, role:c.role, villain:c.villain ? "Sì" : "", unique:c.unique, part:c.part,
     traits:c.traits, attributes:{dexterity:c.dice[0], insight:c.dice[1], might:c.dice[2], willpower:c.dice[3]}, hp:c.hp, mp:c.mp, init:c.init,
-    def:c.dice[0] + c.defMod, mdef:c.dice[1] + c.mdefMod, aff:c.aff, affDed:c.affDed, roleDed:c.roleDed, attacks:[], special:[], notes:BS_SRC[c.src] + (c.page ? ", pag. " + c.page : ""), book:c.src, source:"official"};
+    def:c.dice[0] + c.defMod, mdef:c.dice[1] + c.mdefMod, aff:c.aff, affDed:c.affDed, roleDed:c.roleDed, attacks:[], special:[], notes:BS_SRC[c.src] + (c.page ? ", pag. " + c.page : ""), book:c.src, source:c.src === "spelunca" ? "community" : "official"};
 }
 // Le spunte dei manuali nel pannello globale limitano le creature disponibili (Manuale Base sempre attivo)
 function bsActive() { const k = id => document.getElementById(id).checked; return {base:true, high:k("chkHigh"), techno:k("chkTechno"), natural:k("chkNatural"), bonus:k("chkBonus"), spelunca:k("chkBonus"), bestiary:k("chkBestiary")}; }
@@ -1367,11 +1433,11 @@ function bsNativeSections(n) {
 
 function bsAff(c) {
   const n = {vu:"Vulnerabile", rs:"Resistente", im:"Immune", as:"Assorbe"}, a = c.aff || {}, k = Object.keys(a);
-  return k.length ? '<div><b>Affinità:</b> ' + k.map(x => n[x] + ": " + a[x].map(y => BS_TY[y]).join(", ")).join(" · ") + (c.affDed ? ' <i>(dedotte da specie e attacchi)</i>' : "") + '</div>' : (c.source === "official" ? '<div><b>Affinità:</b> nessuna (Normale)</div>' : "");
+  return k.length ? '<div><b>Affinità:</b> ' + k.map(x => n[x] + ": " + a[x].map(y => BS_TY[y]).join(", ")).join(" · ") + (c.affDed ? ' <i>(dedotte da specie e attacchi)</i>' : "") + '</div>' : (c.source !== "mine" ? '<div><b>Affinità:</b> nessuna (Normale)</div>' : "");
 }
 function bsShow(i) {
   const c = window.BS_VIEW[i];
-  const act = '<div class="btn-group" style="margin-top:8px">' + (c.source === "official" ? '<button class="secondary small-btn" onclick="bsDup(' + i + ')">📋 Duplica nei miei mostri</button>' : '<button class="secondary small-btn" onclick="bsOpenEditor(' + c._i + ')">✏️ Modifica</button><button class="dark-btn small-btn" onclick="bsDel(' + c._i + ')">🗑️ Elimina</button>') + '<button class="small-btn" onclick="bsExportView(' + i + ')">⬇️ Esporta per Fultimator</button></div>';
+  const act = '<div class="btn-group" style="margin-top:8px">' + (c.source !== "mine" ? '<button class="secondary small-btn" onclick="bsDup(' + i + ')">📋 Duplica nei miei mostri</button>' : '<button class="secondary small-btn" onclick="bsOpenEditor(' + c._i + ')">✏️ Modifica</button><button class="dark-btn small-btn" onclick="bsDel(' + c._i + ')">🗑️ Elimina</button>') + '<button class="small-btn" onclick="bsExportView(' + i + ')">⬇️ Esporta per Fultimator</button></div>';
   document.getElementById("bsDetail").innerHTML = bsCard(c, act);
 }
 function bsClean(c) { const o = JSON.parse(JSON.stringify(c)); delete o._i; delete o.part; delete o.unique; o.source = "custom"; return o; }
@@ -1741,8 +1807,8 @@ const DG_PE = [
   "Provviste sono rubate o perdute, privando ciascun PG di 2 PI. Da chi o cosa?",
   "Un incidente allunga il viaggio di 2 giorni a causa di un ostacolo o potente creatura che sbarra la via. Quale ostacolo o creatura? Può essere aggirato? Come?",
   "Eventi atmosferici o pericoli infliggono danni leggeri al gruppo, più uno status. Quale elemento? Che status subisce il gruppo? Quale fenomeno li causa?",
-  "Come sopra, ma con danni Pesanti.",
-  "Come sopra, ma con danni Massicci.",
+  "Eventi atmosferici o pericoli infliggono danni pesanti al gruppo, più uno status. Quale elemento? Che status subisce il gruppo? Quale fenomeno li causa?",
+  "Eventi atmosferici o pericoli infliggono danni massicci al gruppo, più uno status. Quale elemento? Che status subisce il gruppo? Quale fenomeno li causa?",
   "Il veicolo del gruppo cessa di funzionare. Se il gruppo non ha veicoli, allunga il viaggio di 3 giorni. Per quale motivo si è guastato? Può essere riparato?",
   "Il gruppo viene attaccato da un avversario. Quale è il suo scopo? Si può evitare?",
   "Il gruppo viene attaccato da un Cattivo. Quale fra i cattivi è il più adatto? Che conseguenza hanno eventuali rese? Perché attacca ora?",
@@ -4253,9 +4319,11 @@ function getAvailableClasses() {
   });
 }
 
-// Preset (Personaggi Classici) utilizzabili in base ai manuali attivi.
-// Le build di "Eroi Carotosi" richiedono la Collezione dei Bonus e che TUTTE le loro Classi
-// appartengano a manuali attivi (altrimenti comparirebbero Classi di manuali non spuntati).
+// v1.1.2 — Un Personaggio Classico e' disponibile soltanto quando sono attivi
+// TUTTI i manuali da cui provengono le sue Classi, non solo quello del preset.
+// Le raccolte "Premi Start" e "Bravely" non richiedono un manuale sorgente,
+// ma le Classi scelte per l'adattamento devono comunque essere disponibili.
+// "Eroi Carotosi" resta vincolato anche alla spunta Collezione dei Bonus.
 function getValidPresets() {
   const inc = {
     base: true,
@@ -4265,13 +4333,9 @@ function getValidPresets() {
     bonus: document.getElementById("chkBonus").checked
   };
   return PRESET_PCS.filter(p => {
-    if (p.book === "carotosi") {
-      return inc.bonus && p.classes.every(c => CLASSES_DB[c.name] && inc[CLASSES_DB[c.name].book]);
-    }
-    // I tutorial e i pregenerati Bravely sono selezionabili senza attivare Atlanti:
-    // le loro Classi sono ricostruzioni editoriali, non livelli attribuiti dalle fonti.
-    if (p.book === "premistart" || p.book === "bravely") return true;
-    return !!inc[p.book];
+    if (p.book === "carotosi" && !inc.bonus) return false;
+    if (Object.prototype.hasOwnProperty.call(inc, p.book) && !inc[p.book]) return false;
+    return p.classes.every(c => CLASSES_DB[c.name] && inc[CLASSES_DB[c.name].book] === true);
   });
 }
 
